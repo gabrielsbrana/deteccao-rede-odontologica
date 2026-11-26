@@ -84,3 +84,15 @@ salvar("pares_corretor", p, "out/pares_corretor_dentista_suspeitos.csv")
 
 for f in sorted(PAINEL.glob("*.json")):
     print(f.name, f.stat().st_size)
+
+# Todos os dentistas avaliados (para o gráfico de dispersão custo x score)
+fd = pd.read_csv(OUT / "features_dentistas.csv")
+rk_all = pd.read_csv(OUT / "ranking_dentistas.csv")[["id_dentista", "posicao", "score_risco"]]
+fd = fd.drop(columns=["score_risco"], errors="ignore").merge(rk_all, on="id_dentista")
+fd = fd[["id_dentista", "especialidade", "uf", "guias", "beneficiarios", "valor_informado",
+         "custo_por_beneficiario", "score_risco", "posicao", "padrao_injetado"]]
+fd["valor_informado"] = fd.valor_informado.round(2)
+fd["custo_por_beneficiario"] = fd.custo_por_beneficiario.round(2)
+fd["padrao_injetado"] = fd.padrao_injetado.fillna("—")
+salvar("dentistas", fd.sort_values("posicao"), "out/features_dentistas.csv, out/ranking_dentistas.csv")
+print("dentistas", len(fd))
