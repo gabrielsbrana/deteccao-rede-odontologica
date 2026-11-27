@@ -12,3 +12,7 @@ Resultado na simulação: 85% de precisão nos 26 primeiros da fila (contra 35% 
 pip install pandas numpy scikit-learn pyarrow matplotlib
 python gerar_base.py && python analise.py
 ```
+
+## Painel
+
+`site/index.html` é o painel em versão estática (dados simulados embutidos, d3 via CDN), gerado por `python gerar_site.py` e publicado na Vercel com `vercel.json` (pasta de saída `site`).
